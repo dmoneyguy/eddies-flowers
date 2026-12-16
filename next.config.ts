@@ -46,6 +46,19 @@ const shopHeaders = securityHeaders.filter(
 const nextConfig: NextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
+  async redirects() {
+    return [
+      {
+        // The bare domain goes to www, except /shop and /shop/..., which Sweed
+        // needs answered on eddiesflower.com itself. This replaces the
+        // domain-level redirect in Vercel, which cannot exempt a path.
+        source: "/:path((?!shop(?:/|$)).*)",
+        has: [{ type: "host", value: "eddiesflower.com" }],
+        destination: "https://www.eddiesflower.com/:path*",
+        permanent: true,
+      },
+    ];
+  },
   async headers() {
     return [
       {
