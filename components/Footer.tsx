@@ -83,7 +83,7 @@ export function Footer() {
         <div className="space-y-4 border-t border-white/10 pt-8">
           <p className="font-semibold text-white">
             Eddie&apos;s Flowers — Massachusetts Licensed Adult-Use Marijuana Retailer #
-            {LICENSE_NUMBER} (Provisional). For adults 21 and older. Please consume responsibly.
+            {LICENSE_NUMBER}. For adults 21 and older. Please consume responsibly.
           </p>
           <p className="text-white/60">
             There may be health risks associated with consumption of this product. This product
