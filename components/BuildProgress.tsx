@@ -161,14 +161,23 @@ export function BuildProgress() {
         <figure data-reveal className="mt-12">
           {/* Natural aspect ratio, capped by height so a tall portrait shot
               doesn't take over the page. No crop — the building stays whole. */}
-          <div className="overflow-hidden rounded-3xl bg-charcoal-black/5 shadow-[0_30px_70px_-30px_rgba(43,43,43,0.45)]">
+          <div className="relative overflow-hidden rounded-3xl bg-charcoal-black shadow-[0_30px_70px_-30px_rgba(43,43,43,0.45)]">
+            {/* Same photo, blurred, fills the frame behind a portrait shot */}
+            <Image
+              src={hero!.src}
+              alt=""
+              aria-hidden="true"
+              fill
+              sizes="200px"
+              className="scale-110 object-cover opacity-70 blur-2xl"
+            />
             <Image
               src={hero!.src}
               alt={hero!.alt}
               width={hero!.width}
               height={hero!.height}
               sizes="(max-width: 896px) 100vw, 896px"
-              className="mx-auto h-auto w-full max-h-[78vh] object-contain"
+              className="relative mx-auto h-auto w-full max-h-[78vh] object-contain"
               priority={false}
             />
           </div>
@@ -182,7 +191,7 @@ export function BuildProgress() {
         {rest.length > 0 && (
           <div
             data-reveal
-            className="mt-6 grid grid-cols-2 gap-4 sm:grid-cols-3"
+            className={`mt-6 grid grid-cols-2 gap-4 ${rest.length % 3 === 0 ? "sm:grid-cols-3" : rest.length === 5 ? "sm:grid-cols-5" : rest.length === 4 ? "sm:grid-cols-4" : "sm:grid-cols-3"}`}
           >
             {rest.map((photo) => (
               <figure key={photo.src}>

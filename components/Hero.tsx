@@ -5,13 +5,6 @@
 import Image from "next/image";
 import { HeroInteractive } from "./HeroInteractive";
 
-const LEAVES = [
-  { left: "8%",  size: 110, opacity: 0.16, duration: 28, delay: 0,   xDrift: 80,  rotation: -12 },
-  { left: "22%", size: 70,  opacity: 0.12, duration: 38, delay: 6,   xDrift: -40, rotation: 8 },
-  { left: "50%", size: 140, opacity: 0.10, duration: 32, delay: 12,  xDrift: 30,  rotation: 22 },
-  { left: "73%", size: 80,  opacity: 0.18, duration: 26, delay: 4,   xDrift: -70, rotation: -18 },
-  { left: "90%", size: 100, opacity: 0.13, duration: 42, delay: 10,  xDrift: 50,  rotation: 14 },
-];
 
 export function Hero() {
   return (
@@ -19,31 +12,18 @@ export function Hero() {
       id="hero-canvas"
       className="mesh-canvas spotlight relative isolate overflow-hidden px-6 pt-28 pb-24 sm:pt-36 sm:pb-32"
     >
-      {/* Ambient drifting leaves */}
-      {LEAVES.map((leaf, i) => (
-        <span
-          key={i}
-          className="leaf-drift"
-          style={{
-            left: leaf.left,
-            ["--d" as string]: `${leaf.duration}s`,
-            ["--delay" as string]: `${leaf.delay}s`,
-            ["--o" as string]: leaf.opacity,
-            ["--dx" as string]: `${leaf.xDrift}px`,
-            ["--r" as string]: `${leaf.rotation}deg`,
-            ["--s" as string]: 1,
-          }}
-        >
-          <Image
-            src="/icons/cannabis-leaf.svg"
-            alt=""
-            width={leaf.size}
-            height={leaf.size}
-            style={{ filter: "brightness(0) invert(1)" }}
-            aria-hidden="true"
-          />
-        </span>
-      ))}
+      {/* The real storefront, low and dark behind the lockup */}
+      <div className="pointer-events-none absolute inset-0 -z-20" aria-hidden="true">
+        <Image
+          src="/photos/01-storefront.jpg"
+          alt=""
+          fill
+          priority
+          sizes="100vw"
+          className="object-cover opacity-[0.22] saturate-[0.6]"
+        />
+        <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/30 to-black/80" />
+      </div>
 
       {/* Background watermark leaf */}
       <div
