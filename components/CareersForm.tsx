@@ -7,6 +7,7 @@
 
 import { useState, type FormEvent } from "react";
 import { track } from "@vercel/analytics";
+import { EMAIL_CONSENT, SMS_CONSENT, type CareersOptIn } from "@/lib/careers-consent";
 
 const ROLES = [
   { value: "budtender",       label: "Budtender" },
@@ -64,6 +65,11 @@ export function CareersForm() {
     const maResident = fd.get("ma_resident") === "yes";
     const ageEligible = fd.get("age_eligible") === "yes";
     const website = String(fd.get("website") || "");
+    // A tick names the wording that was on screen. No tick is no field, never a "no".
+    const optIn: CareersOptIn = {
+      ...(fd.get("opt_in_email") === "on" ? { email: EMAIL_CONSENT.version } : {}),
+      ...(fd.get("opt_in_sms") === "on" ? { sms: SMS_CONSENT.version } : {}),
+    };
 
     if (!name) {
       setState({ kind: "error", message: "Your name is required." });
@@ -71,6 +77,10 @@ export function CareersForm() {
     }
     if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
       setState({ kind: "error", message: "Please enter a valid email address." });
+      return;
+    }
+    if (optIn.sms && !phone) {
+      setState({ kind: "error", message: "Add your phone number, or untick the text message box." });
       return;
     }
     if (!ageEligible) {
@@ -106,6 +116,7 @@ export function CareersForm() {
           message,
           org: "",
           website,
+          opt_in: optIn.email || optIn.sms ? optIn : undefined,
           // Pack structured fields into the lead row's metadata via a
           // custom metadata field. The /api/lead route doesn't currently
           // forward this — we'll route it through the message field
@@ -350,6 +361,26 @@ export function CareersForm() {
           className="w-full rounded-lg border-2 border-charcoal-black/15 bg-white px-4 py-3 text-base text-charcoal-black focus:border-leaf-green focus:outline-none"
         />
       </div>
+
+      {/* Consent. Both boxes start EMPTY and neither is needed to apply. Do not pre-check either one. */}
+      <fieldset className="min-w-0 rounded-lg bg-charcoal-black/[0.03] p-3">
+        <legend className="mb-1 px-1 text-sm font-semibold text-charcoal-black">
+          Want to hear from us?{" "}
+          <span className="font-normal text-charcoal-black/70">(optional)</span>
+        </legend>
+        <p className="px-1 text-xs text-charcoal-black/70">
+          Neither box is needed to apply, and your choice is not part of the hiring decision.
+        </p>
+        {[
+          { name: "opt_in_email", text: EMAIL_CONSENT.text },
+          { name: "opt_in_sms", text: SMS_CONSENT.text },
+        ].map((c) => (
+          <label key={c.name} className="flex min-h-11 cursor-pointer items-start gap-3 px-1 py-2 text-sm text-charcoal-black/80">
+            <input type="checkbox" name={c.name} className="mt-0.5 h-6 w-6 shrink-0 accent-leaf-green" />
+            <span className="min-w-0 [overflow-wrap:anywhere]">{c.text}</span>
+          </label>
+        ))}
+      </fieldset>
 
       <button
         type="submit"
